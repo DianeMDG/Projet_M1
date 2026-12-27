@@ -95,15 +95,28 @@ def read_raw(xlsx_path: Path | str = config.RAW_XLSX) -> dict:
 
 
 # =========================================================================== nettoyage
-def build_calendar(raw: dict) -> pd.DatetimeIndex:
-    """Calendrier commun = union des jours de cotation US et européens.
+def build_calendar(raw: dict, min_share: float = 0.5) -> pd.DatetimeIndex:
+    """Calendrier commun = jours où les marchés américain ET européen sont ouverts.
 
-    Les titres du Stoxx suivent le calendrier français et ceux du S&P le calendrier US.
-    Prendre l'union évite de perdre des jours ; un titre dont le marché est fermé ce jour-là
-    garde son dernier prix (rendement nul), ce qui est la convention des indices multi-pays.
+    Un marché est considéré ouvert un jour donné si au moins `min_share` de ses titres ont
+    un prix ce jour-là. Cela écarte les jours fériés américains (environ 9 par an) et les
+    jours où le Stoxx est fermé ou presque vide (24 et 31 décembre, certains lundis de
+    Pentecôte) : il reste environ 246 jours par an.
+
+    Pourquoi l'intersection plutôt que l'union :
+      * sur l'union, un titre dont le marché est fermé aurait un rendement nul ce jour-là,
+        ce qui ferait baisser artificiellement sa volatilité mesurée (davantage pour les
+        titres américains) et fausserait les fenêtres « 1 an » ;
+      * on ne perd aucune performance : les indices sont calculés à partir des niveaux de
+        prix, et le mouvement d'un jour où un seul marché est ouvert est compté dans le
+        rendement du jour commun suivant.
     """
-    dates = raw["spx_prices"].index.union(raw["sxxp_prices"].index)
-    return dates[dates >= config.PRICE_START]
+    out = None
+    for key in ("spx_prices", "sxxp_prices"):
+        px = raw[key]
+        days = px.index[px.notna().mean(axis=1) >= min_share]
+        out = days if out is None else out.intersection(days)
+    return out[out >= config.PRICE_START]
 
 
 def clean_prices(raw: dict, calendar: pd.DatetimeIndex) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -117,6 +130,8 @@ def clean_prices(raw: dict, calendar: pd.DatetimeIndex) -> tuple[pd.DataFrame, p
     prices = pd.concat([raw["spx_prices"], raw["sxxp_prices"]], axis=1)
     prices = prices.reindex(prices.index.union(calendar)).sort_index()
     prices = prices.ffill(limit=config.FFILL_LIMIT).reindex(calendar)
+    # Un jour commun où un titre précis ne cote pas (suspension ponctuelle) garde le
+    # dernier prix connu, dans la limite de FFILL_LIMIT jours.
 
     # Diagnostic : variations journalières extrêmes, souvent signes d'une donnée erronée.
     rets = prices.pct_change(fill_method=None)

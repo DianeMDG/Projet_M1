@@ -42,8 +42,8 @@ class IndexSpec:
     exclude_countries: list[str] | None = None
     sectors: list[str] | None = None          # BICS niveau 1
     exclude_sectors: list[str] | None = None
-    min_history: int = 252
-    lookback: int = 252
+    min_history: int = config.YEAR
+    lookback: int = config.YEAR
     max_missing: float = 0.10
     extra_filters: list[Callable] = field(default_factory=list)   # f(md, date, univers) -> univers
     # --- sélection
@@ -55,7 +55,7 @@ class IndexSpec:
     # --- pondération
     weighting: str = "equal"                  # equal, cap, cap_score, score, inv_vol
     cap: float | None = config.MAX_WEIGHT
-    vol_window: int = 252
+    vol_window: int = config.YEAR
 
     def with_(self, **changes) -> "IndexSpec":
         """Copie de la règle avec quelques paramètres modifiés (pratique pour les variantes)."""

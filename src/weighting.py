@@ -92,7 +92,7 @@ def cap_weights(raw: pd.Series, cap: float | None) -> pd.Series:
 
 def compute_weights(md: MarketData, date: pd.Timestamp, selected: pd.Index, *,
                     method: str = "equal", scores: pd.Series | None = None,
-                    cap: float | None = 0.05, vol_window: int = 252) -> pd.Series:
+                    cap: float | None = 0.05, vol_window: int = 246) -> pd.Series:
     """Poids des titres retenus.
 
     equal     : 1/N ; simple, robuste, ne dépend d'aucune estimation.

@@ -5,6 +5,7 @@ paramètre ici le change partout. Les choix sont justifiés dans les notebooks 0
 (calibration 2011-2018) et 03 (littérature).
 """
 from .factors import low_vol_score, momentum_score, positive_momentum_filter, value_score
+from .config import YEAR
 from .index_engine import IndexSpec
 
 # Momentum : méthode MSCI (6 + 12 mois hors dernier mois, ajusté de la volatilité), confirmée
@@ -13,15 +14,15 @@ from .index_engine import IndexSpec
 # les 20 % meilleurs.
 MOMENTUM = IndexSpec(
     name="Momentum",
-    factor=momentum_score, factor_params={"horizons": (6, 12), "vol_window": 252},
+    factor=momentum_score, factor_params={"horizons": (6, 12), "vol_window": YEAR},
     pct=0.10, weighting="equal", buffer=1.0,
 )
 
 # Low Volatility : méthode S&P 500 Low Volatility (≈ 100 titres les moins volatils sur un an,
-# pondérés par l'inverse de la volatilité).
+# soit 246 séances communes aux deux marchés, pondérés par l'inverse de la volatilité).
 LOW_VOL = IndexSpec(
     name="Low Volatility",
-    factor=low_vol_score, factor_params={"window": 252},
+    factor=low_vol_score, factor_params={"window": YEAR},
     pct=0.10, weighting="inv_vol",
 )
 

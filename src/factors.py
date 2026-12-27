@@ -19,7 +19,11 @@ import pandas as pd
 
 from .data_loader import MarketData
 
-MONTH = 21  # séances par mois
+from .config import MONTH, YEAR   # séances par mois et par an sur le calendrier commun
+
+
+def _n(months: float) -> int:
+    return int(round(months * MONTH))
 
 
 # =========================================================================== outils
@@ -49,17 +53,17 @@ def group_zscore(x: pd.Series, groups: pd.Series, clip: float | None = 3.0,
 
 
 def realized_vol(md: MarketData, date: pd.Timestamp, universe: pd.Index,
-                 window: int = 252) -> pd.Series:
+                 window: int = YEAR) -> pd.Series:
     """Volatilité annualisée des rendements quotidiens sur les `window` dernières séances."""
     px = md.prices.loc[:date, universe].iloc[-(window + 1):]
     rets = px.pct_change(fill_method=None).iloc[1:]
-    return rets.std() * np.sqrt(252)
+    return rets.std() * np.sqrt(YEAR)
 
 
 # =========================================================================== momentum
 def momentum_score(md: MarketData, date: pd.Timestamp, universe: pd.Index, *,
                    horizons: tuple[int, ...] = (6, 12), skip_months: int = 1,
-                   vol_window: int = 252, clip: float = 3.0) -> pd.Series:
+                   vol_window: int = YEAR, clip: float = 3.0) -> pd.Series:
     """Momentum ajusté du risque, dans l'esprit de la méthodologie MSCI Momentum.
 
     Pour chaque horizon h (en mois) :
@@ -77,10 +81,10 @@ def momentum_score(md: MarketData, date: pd.Timestamp, universe: pd.Index, *,
     """
     px = md.prices.loc[:date, universe]
     vol = realized_vol(md, date, universe, vol_window)
-    end = px.iloc[-(1 + skip_months * MONTH)] if skip_months else px.iloc[-1]
+    end = px.iloc[-(1 + _n(skip_months))] if skip_months else px.iloc[-1]
     zs = []
     for h in horizons:
-        n = (skip_months + h) * MONTH
+        n = _n(skip_months + h)
         if len(px) <= n:
             continue
         start = px.iloc[-(1 + n)]
@@ -93,7 +97,7 @@ def momentum_score(md: MarketData, date: pd.Timestamp, universe: pd.Index, *,
 
 # =========================================================================== low volatility
 def low_vol_score(md: MarketData, date: pd.Timestamp, universe: pd.Index, *,
-                  window: int = 252) -> pd.Series:
+                  window: int = YEAR) -> pd.Series:
     """Score Low Volatility = - volatilité annualisée (plus grand = moins volatil).
 
     La volatilité historique est directement le critère du style : c'est la mesure la plus
@@ -145,10 +149,10 @@ def positive_momentum_filter(md: MarketData, date: pd.Timestamp, universe: pd.In
     écarte les pires pièges sans renoncer à la prime de valorisation.
     """
     px = md.prices.loc[:date, universe]
-    n = (months + skip_months) * MONTH
+    n = _n(months + skip_months)
     if len(px) <= n:
         return universe
-    ret = px.iloc[-(1 + skip_months * MONTH)] / px.iloc[-(1 + n)] - 1
+    ret = px.iloc[-(1 + _n(skip_months))] / px.iloc[-(1 + n)] - 1
     return universe[(ret.reindex(universe) > 0).values]
 
 

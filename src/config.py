@@ -20,7 +20,7 @@ PRICE_START = pd.Timestamp("2010-04-01")
 
 # Dates de construction / rebalancement imposées par l'énoncé.
 REBAL_DATES = [pd.Timestamp("2018-12-28"), pd.Timestamp("2019-12-30"), pd.Timestamp("2020-12-30")]
-TRACK_END = pd.Timestamp("2021-12-31")
+TRACK_END = pd.Timestamp("2021-12-31")   # le 31/12/2021 n'est pas un jour commun : suivi jusqu'au 30/12/2021
 
 # Bonus : les prix vont jusqu'au 28/10/2022. On prolonge le suivi hors énoncé avec un
 # rebalancement au 30/12/2021 (prix 2021 ; pas de qualitatif 2021, la Value garde celui de 2020).
@@ -43,7 +43,12 @@ CALIB_END = pd.Timestamp("2018-12-28")
 # --------------------------------------------------------------------------- conventions
 BASE_CURRENCY = "EUR"          # devise de référence du rapport
 RISK_FREE_RATE = 0.0           # taux sans risque annuel : approximation de l'€STR (≈ -0,5 % sur 2019-2021)
-TRADING_DAYS = 252
+# Calendrier : on ne garde que les jours où les deux marchés sont ouverts (voir data_loader).
+# Il y en a environ 246 par an : c'est le nombre de séances d'une année, utilisé pour les
+# fenêtres (1 an = 246 séances) et pour annualiser les rendements et volatilités.
+TRADING_DAYS = 246
+YEAR = TRADING_DAYS
+MONTH = TRADING_DAYS / 12
 MAX_WEIGHT = 0.05              # plafond par titre (pratique MSCI / S&P)
 FFILL_LIMIT = 5                # jours de report maximal d'un prix manquant
 

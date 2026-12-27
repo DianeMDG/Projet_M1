@@ -39,7 +39,7 @@ def eligible_universe(md: MarketData, date: pd.Timestamp, *, region: str = "glob
                       exclude_countries: Iterable[str] | None = None,
                       sectors: Iterable[str] | None = None,
                       exclude_sectors: Iterable[str] | None = None,
-                      min_history: int = 252, lookback: int = 252,
+                      min_history: int = 246, lookback: int = 246,
                       max_missing: float = 0.10) -> pd.Index:
     """Tickers éligibles à la date `date`, avec les seules informations connues à cette date.
 
