@@ -1,0 +1,7 @@
+# Fichier Bloomberg fourni par les enseignants : chacun le récupère sur le Drive du cours
+# et le place dans data/raw/ (voir README).
+data/raw/*.xlsx
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
