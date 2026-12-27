@@ -17,7 +17,8 @@ Avant de commencer :
 | 27/12 | Diane | Création du dépôt GitHub et du README | Ajouter le code Python de base |
 | 27/12 | Aaron | Structure du projet, modules `src/` (données, univers, facteurs, pondération, moteur, métriques, graphiques, calibration), données nettoyées, notebooks 00 (nettoyage), 01 et 02 (calibration Momentum et Low Vol), `references.md` | Choisir les paramètres Momentum et Low Vol, puis écrire la partie 2 des notebooks 01 et 02 |
 | 27/12 | Aaron | Paramètres retenus (`src/indices.py`), partie 2 des notebooks 01 et 02 (suivi 2019-2021, rapports, bonus 2022), notebook 03 (Value), notebook de rendu provisoire `rendu/projet_indices.ipynb` avec comparaison aux benchmarks, rapports et conclusion | E-mail Outlook ; relecture du notebook de rendu ; préparation de l'oral |
-| 27/12 | Aaron | Correction des P/B, PER et capitalisations 2020 de l'Excel, calculés avec un prix de novembre 2022 (`src/data_loader.py`, `data/external/ajustements_titres.csv`, notebook 00). Tous les notebooks relancés, textes mis à jour ; biais du survivant ramené de 3 à 1,4 point par an | Vérifier les facteurs marqués « non établi » ; ne pas utiliser les P/B et PER bruts de l'Excel |
+| 27/12 | Aaron | Calendrier commun : seulement les jours où les deux marchés sont ouverts, 1 an = 246 séances. Calibration, suivi et textes mis à jour | Ne pas revenir à l'union des calendriers (rendements nuls les jours fériés) |
+| 27/12 | Aaron | Correction des P/B, PER et capitalisations 2020 de l'Excel, calculés avec un prix de novembre 2022 (`src/data_loader.py`, `data/external/ajustements_titres.csv`, notebook 00). Tous les notebooks relancés, textes mis à jour ; biais du survivant ramené de 3 à 1,4 point par an. Value : +34,8 % sur 2019-2021 (+34,9 % avant), avec environ un tiers de titres différents | Vérifier les facteurs marqués « non établi » ; ne pas utiliser les P/B et PER bruts de l'Excel |
 | | | | |
 
 ---
@@ -52,9 +53,21 @@ outputs/         figures et tableaux produits par les notebooks
 references.md    méthodologies et articles cités, avec liens
 ```
 
-**Pour lancer** : `pip install -r requirements.txt`, placer `Data projets M1EEF - fige.xlsx` dans `data/raw/`, puis exécuter les notebooks dans l'ordre. Le notebook 00 n'est à relancer que si l'Excel change : les données nettoyées sont versionnées.
+**Pour lancer** : `pip install -r requirements.txt`, placer `Data projets M1EEF - fige.xlsx` dans `data/raw/`, puis exécuter les notebooks dans l'ordre. Le notebook 00 n'est à relancer que si l'Excel ou `data/external/ajustements_titres.csv` change : les données nettoyées sont versionnées.
 
 **Graphiques** : les notebooks enregistrent les graphiques en images, le seul format que GitHub affiche. Pour des graphiques interactifs (survol, zoom) dans Jupyter, remplacer `viz.setup_notebook()` par `viz.setup_notebook(interactive=True)` en haut du notebook.
+
+---
+
+## 📊 Résultats actuels (28/12/2018 au 30/12/2021, en euros)
+
+| | Performance totale | Volatilité | Sharpe |
+| --- | --- | --- | --- |
+| Momentum | +124,8 % | 20,2 % | 1,53 |
+| Low Volatility | +39,1 % | 17,9 % | 0,65 |
+| Value | +34,8 % | 21,5 % | 0,48 |
+| Composite S&P 500 + Stoxx 600 | +78,7 % | 20,5 % | 1,04 |
+| Univers équipondéré | +87,7 % | 19,6 % | 1,19 |
 
 ---
 
@@ -67,6 +80,8 @@ references.md    méthodologies et articles cités, avec liens
 - [x] Partie 2 des notebooks 01 et 02 : test 2019-2021 et rapports
 - [x] Notebook 03 : indice Value
 - [x] Notebook de rendu provisoire
+- [x] Correction des P/B, PER et capitalisations 2020 de l'Excel
+- [ ] Retrouver les 5 facteurs « non établi » (IAG, Rolls-Royce, TUI, Whitbread, Electrolux)
 - [ ] Préparation de l'e-mail Outlook (rapport + graphiques, sans envoi)
 - [ ] Bonus éventuels : variance minimale, plafond sectoriel, régression Fama-French
 - [ ] Relecture et préparation de l'oral
