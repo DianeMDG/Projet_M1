@@ -19,7 +19,8 @@ from . import config
 from .metrics import drawdown
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-BENCH = ["#6b6b6b", "#a3a3a3", "#4a4a4a"]
+BENCH = ["#4a4a4a", "#9a9a9a", "#6b6b6b", "#bdbdbd"]
+BENCH_DASH = ["dash", "dot", "dashdot", "longdash"]
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
 SEQ_BLUE = ["#eaf2fc", "#b9d4f6", "#7fb0ec", "#4a8fe3", "#257de0", "#1a5aa6", "#103b6e"]
 
@@ -86,7 +87,7 @@ def plot_performance(levels: dict[str, pd.Series], benchmarks: dict[str, pd.Seri
     for j, (name, s) in enumerate((benchmarks or {}).items()):
         s = 100 * s / s.iloc[0]
         fig.add_trace(go.Scatter(x=s.index, y=s, name=name, mode="lines",
-                                 line=dict(color=BENCH[j % 3], width=1.5, dash="dash"),
+                                 line=dict(color=BENCH[j % 4], width=1.6, dash=BENCH_DASH[j % 4]),
                                  hovertemplate="%{y:.1f}"))
     if rebal_dates is not None:
         _rebal_lines(fig, rebal_dates)
@@ -101,7 +102,7 @@ def plot_drawdown(levels: dict[str, pd.Series], benchmarks: dict[str, pd.Series]
                                  line=dict(color=SERIES[i % 8], width=2), hovertemplate="%{y:.1%}"))
     for j, (name, s) in enumerate((benchmarks or {}).items()):
         fig.add_trace(go.Scatter(x=s.index, y=drawdown(s), name=name, mode="lines",
-                                 line=dict(color=BENCH[j % 3], width=1.5, dash="dash"),
+                                 line=dict(color=BENCH[j % 4], width=1.6, dash=BENCH_DASH[j % 4]),
                                  hovertemplate="%{y:.1%}"))
     return _layout(fig, title, "Drawdown", ".0%")
 

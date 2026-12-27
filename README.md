@@ -16,6 +16,7 @@ Avant de commencer :
 | :--- | :--- | :--- | :--- |
 | 27/12 | Diane | Création du dépôt GitHub et du README | Ajouter le code Python de base |
 | 27/12 | Aaron | Structure du projet, modules `src/` (données, univers, facteurs, pondération, moteur, métriques, graphiques, calibration), données nettoyées, notebooks 00 (nettoyage), 01 et 02 (calibration Momentum et Low Vol), `references.md` | Choisir les paramètres Momentum et Low Vol, puis écrire la partie 2 des notebooks 01 et 02 |
+| 27/12 | Aaron | Paramètres retenus (`src/indices.py`), partie 2 des notebooks 01 et 02 (suivi 2019-2021, rapports, bonus 2022), notebook 03 (Value), notebook de rendu provisoire `rendu/projet_indices.ipynb` avec comparaison aux benchmarks, rapports et conclusion | E-mail Outlook ; relecture du notebook de rendu ; préparation de l'oral |
 | | | | |
 
 ---
@@ -33,16 +34,18 @@ src/             code commun, importé par tous les notebooks
   factors.py       scores des styles (momentum, low vol, value)
   weighting.py     sélection et pondération
   index_engine.py  construction, rebalancement et suivi des indices ; benchmarks
+  indices.py       les trois indices retenus (paramètres), définis une seule fois
+  report.py        analyse complète d'un indice : benchmarks, rapports, tableaux
   calibration.py   grilles de calibration 2011-2018
   metrics.py       indicateurs de risque et de performance
   viz.py           graphiques Plotly
 notebooks/
   00_nettoyage.ipynb   traitements des données, justifiés
-  01_momentum.ipynb    indice Momentum (partie 1 : calibration)
-  02_low_vol.ipynb     indice Low Volatility (partie 1 : calibration)
-  03_value.ipynb       à venir
-  04_rapport.ipynb     à venir : comparaison des 3 indices, rapport, e-mail
-rendu/           notebook final unique à rendre (à venir)
+  01_momentum.ipynb    indice Momentum : calibration 2011-2018, choix, suivi 2019-2021
+  02_low_vol.ipynb     indice Low Volatility : calibration 2011-2018, choix, suivi 2019-2021
+  03_value.ipynb       indice Value : règle tirée de la littérature, suivi 2019-2021
+rendu/
+  projet_indices.ipynb notebook de rendu (provisoire) : tout le projet, benchmarks, rapports, conclusion
 outputs/         figures et tableaux produits par les notebooks
 references.md    méthodologies et articles cités, avec liens
 ```
@@ -56,8 +59,10 @@ references.md    méthodologies et articles cités, avec liens
 - [x] Mettre en place la structure du projet Python
 - [x] Nettoyage des données (notebook 00)
 - [x] Calibration Momentum et Low Vol (partie 1 des notebooks 01 et 02)
-- [ ] Choisir les paramètres Momentum et Low Vol
-- [ ] Partie 2 des notebooks 01 et 02 : test 2019-2021 et rapports
-- [ ] Notebook 03 : indice Value
-- [ ] Notebook 04 : comparaison, rapport global, e-mail Outlook
-- [ ] Notebook de rendu
+- [x] Choisir les paramètres Momentum et Low Vol
+- [x] Partie 2 des notebooks 01 et 02 : test 2019-2021 et rapports
+- [x] Notebook 03 : indice Value
+- [x] Notebook de rendu provisoire
+- [ ] Préparation de l'e-mail Outlook (rapport + graphiques, sans envoi)
+- [ ] Bonus éventuels : variance minimale, plafond sectoriel, régression Fama-French
+- [ ] Relecture et préparation de l'oral

@@ -134,4 +134,22 @@ def value_score(md: MarketData, date: pd.Timestamp, universe: pd.Index, *,
     return zscore(zs[enough].mean(axis=1), clip).rename("value")
 
 
+# =========================================================================== filtres
+def positive_momentum_filter(md: MarketData, date: pd.Timestamp, universe: pd.Index,
+                             months: int = 12, skip_months: int = 1) -> pd.Index:
+    """Garde les titres dont le rendement sur `months` mois (hors dernier mois) est positif.
+
+    Utilisé pour la variante Value « sans pièges à valeur » : un titre bon marché dont le
+    cours baisse depuis un an est souvent bon marché pour de bonnes raisons. Value et
+    momentum étant négativement corrélés (Asness, Moskowitz et Pedersen, 2013), ce filtre
+    écarte les pires pièges sans renoncer à la prime de valorisation.
+    """
+    px = md.prices.loc[:date, universe]
+    n = (months + skip_months) * MONTH
+    if len(px) <= n:
+        return universe
+    ret = px.iloc[-(1 + skip_months * MONTH)] / px.iloc[-(1 + n)] - 1
+    return universe[(ret.reindex(universe) > 0).values]
+
+
 STYLES = {"momentum": momentum_score, "low_vol": low_vol_score, "value": value_score}

@@ -22,6 +22,11 @@ PRICE_START = pd.Timestamp("2010-04-01")
 REBAL_DATES = [pd.Timestamp("2018-12-28"), pd.Timestamp("2019-12-30"), pd.Timestamp("2020-12-30")]
 TRACK_END = pd.Timestamp("2021-12-31")
 
+# Bonus : les prix vont jusqu'au 28/10/2022. On prolonge le suivi hors énoncé avec un
+# rebalancement au 30/12/2021 (prix 2021 ; pas de qualitatif 2021, la Value garde celui de 2020).
+BONUS_REBAL = pd.Timestamp("2021-12-30")
+BONUS_END = pd.Timestamp("2022-10-28")
+
 # Dates de qualitatif disponibles : la date t utilise le dernier jeu publié à ou avant t.
 FUNDAMENTAL_DATES = {
     2018: pd.Timestamp("2018-12-28"),
