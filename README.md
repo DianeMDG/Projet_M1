@@ -52,6 +52,8 @@ references.md    méthodologies et articles cités, avec liens
 
 **Pour lancer** : `pip install -r requirements.txt`, placer `Data projets M1EEF - fige.xlsx` dans `data/raw/`, puis exécuter les notebooks dans l'ordre. Le notebook 00 n'est à relancer que si l'Excel change : les données nettoyées sont versionnées.
 
+**Graphiques** : les notebooks enregistrent les graphiques en images, le seul format que GitHub affiche. Pour des graphiques interactifs (survol, zoom) dans Jupyter, remplacer `viz.setup_notebook()` par `viz.setup_notebook(interactive=True)` en haut du notebook.
+
 ---
 
 ## ✅ Répartition des tâches / À faire

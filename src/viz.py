@@ -25,14 +25,18 @@ TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
 SEQ_BLUE = ["#eaf2fc", "#b9d4f6", "#7fb0ec", "#4a8fe3", "#257de0", "#1a5aa6", "#103b6e"]
 
 
-def setup_notebook() -> None:
-    """Affichage des figures dans les notebooks : interactif dans Jupyter, image fixe en secours.
+def setup_notebook(interactive: bool = False) -> None:
+    """Choisit l'affichage des figures Plotly dans les notebooks.
 
-    Le rendu PNG permet de voir les graphiques sur GitHub, qui n'exécute pas le JavaScript.
+    interactive=False (défaut) : image PNG. C'est le seul format que GitHub affiche : son
+        aperçu des notebooks n'exécute pas le JavaScript de Plotly, et une sortie
+        interactive y apparaît vide.
+    interactive=True : figures interactives (survol, zoom) dans Jupyter ou VS Code.
+    Dans les deux cas, `save_figure` écrit aussi une version HTML interactive.
     """
     import plotly.io as pio
-    pio.renderers.default = "notebook_connected+png"
     pio.renderers["png"].width = 1000
+    pio.renderers.default = "notebook_connected" if interactive else "png"
 
 
 def _layout(fig: go.Figure, title: str, ytitle: str = "", yfmt: str | None = None,
