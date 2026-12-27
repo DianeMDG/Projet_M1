@@ -15,6 +15,7 @@ Avant de commencer :
 | Date | Qui | Ce qui a été fait | À faire / À ne pas toucher |
 | :--- | :--- | :--- | :--- |
 | 27/12 | Diane | Création du dépôt GitHub et du README | Ajouter le code Python de base |
+| 27/12 | Augustin | Rajout du code pour clean la data base avec explication| |
 | | | | |
 
 ---
