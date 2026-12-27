@@ -1,0 +1,16 @@
+Ce que data_loader.py implémente et a vérifié
+Index : séparé en benchmarks["SPX"] (3 229 j, détecté décroissant puis trié croissant) et benchmarks["SXXP"] (3 295 j), plus benchmarks["combined"]. 0 doublon, 0 NaN.
+Forex : indexé en datetime sur 4 684 jours calendaires continus (2010-01-01 → 2022-10-28), 15 paires, 0 doublon, 0 NaN, avec les fonctions utilitaires get_fx_rate() et convert_currency() (gère les paires directes, inverses et le pivot par EUR).
+Members : table unique de 1 103 titres (SPX=503, SXXP=600) avec Universe et Native_Currency, 0 chevauchement, 0 espace parasite, 0 NaN sur BICS_1 à BICS_4, et correspondance à 100 % avec les colonnes de prix.
+SPX_PX_LAST et SXXP_PX_LAST :
+Conversion numérique pd.to_numeric(..., errors="coerce"), 0 doublon de date, 0 prix ≤ 0.
+Suppression dynamique des 3 séances intégralement à NaN côté SPX (2012-10-29, 2012-10-30, 2018-12-05) : (3208, 503) → (3205, 503).
+Forward-fill asymétrique (ffill_limit=5) strictement limité entre la première et la dernière cotation valide : les NaN pré-IPO sont préservés (ex. 1COV GY : 1 475 NaN avant le 2015-10-06) ainsi que les NaN post-radiation (ex. TWTR UN : 53,70 le 2022-10-27, NaN le 2022-10-28). Sur 2010-04 → 2021-12 : 1 994 → 1 977 NaN internes côté SPX (17 comblés) et 20 623 → 122 côté SXXP (20 501 comblés).
+Calendriers FR / US : conservés séparément (prices_spx, prices_sxxp) + deux vues alignées : prices_common_union (3 314 j : 27 US seuls, 109 FR seuls) et prices_common_inter (3 178 j). Matrices déjà converties disponibles (prices_all_eur, prices_all_usd) + get_aligned_prices(data, currency=..., calendar_mode=...).
+Sauts extrêmes |r| > 50 % (2010–2021) : laissés intacts et stockés dans data["audit"]["prices_*"] pour vos commentaires (8 côté SPX bruts/post-ffill ; 12 bruts / 13 post-ffill côté SXXP — le 13ᵉ étant TUI LN le 2020-05-26 à +52,86 %, révélé une fois le trou férié comblé).
+Qualitativ_2018, Qualitativ_2019 et Qualitativ_2020 :
+Coercion numérique capturant à la fois les #N/A et les chaînes #N/A Field Not Applicable (puisque openpyxl lit les deux comme chaînes texte — ex. 2018 : PE_RATIO = 106 erreurs texte + A UN absent = 107 NaN au total ; 2019 : P/E=90, P/B=71, DvdY=177 ; 2020 : P/E=156, P/B=60, DvdY=325).
+Fusion gauche sur members avec drapeau IN_QUALITATIV (False uniquement pour A UN, absent des 3 onglets).
+Conservation de CUR_MKT_CAP_RAW (non utilisée) et PX_LAST_QUAL_LOCAL (en devise locale, GBX pour Londres), plus reconstruction homogène en millions MKT_CAP_RECON_M_NATIVE, MKT_CAP_RECON_M_EUR et MKT_CAP_RECON_M_USD via EQY_SH_OUT × PX_LAST_SERIES_NATIVE et EURUSD à la date exacte du snapshot (1,1444 en 2018, 1,1199 en 2019, 1,2298 en 2020).
+Mapping complet des 25 codes pays Bloomberg (COUNTRY_NAME_FR et COUNTRY_NAME_EN, 0 manquant — dont DE → Danemark, GE → Allemagne, SZ → Suisse, SW → Suède, PD → Pologne, F+ → Îles Féroé, MB → Malte).
+Aucune winsorisation sur PE_RATIO ni PX_TO_BOOK_RATIO (winsorized=False).
