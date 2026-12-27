@@ -17,6 +17,7 @@ Avant de commencer :
 | 27/12 | Diane | Création du dépôt GitHub et du README | Ajouter le code Python de base |
 | 27/12 | Aaron | Structure du projet, modules `src/` (données, univers, facteurs, pondération, moteur, métriques, graphiques, calibration), données nettoyées, notebooks 00 (nettoyage), 01 et 02 (calibration Momentum et Low Vol), `references.md` | Choisir les paramètres Momentum et Low Vol, puis écrire la partie 2 des notebooks 01 et 02 |
 | 27/12 | Aaron | Paramètres retenus (`src/indices.py`), partie 2 des notebooks 01 et 02 (suivi 2019-2021, rapports, bonus 2022), notebook 03 (Value), notebook de rendu provisoire `rendu/projet_indices.ipynb` avec comparaison aux benchmarks, rapports et conclusion | E-mail Outlook ; relecture du notebook de rendu ; préparation de l'oral |
+| 27/12 | Aaron | Correction des P/B, PER et capitalisations 2020 de l'Excel, calculés avec un prix de novembre 2022 (`src/data_loader.py`, `data/external/ajustements_titres.csv`, notebook 00). Tous les notebooks relancés, textes mis à jour ; biais du survivant ramené de 3 à 1,4 point par an | Vérifier les facteurs marqués « non établi » ; ne pas utiliser les P/B et PER bruts de l'Excel |
 | | | | |
 
 ---
@@ -26,6 +27,7 @@ Avant de commencer :
 ```
 data/raw/        Excel fourni (non versionné : le récupérer sur le Drive du cours)
 data/clean/      données nettoyées, produites par le notebook 00
+data/external/   divisions, scissions et autres ajustements de prix par titre
 src/             code commun, importé par tous les notebooks
   config.py        dates, devise, taux sans risque, plafond : tous les paramètres globaux
   data_loader.py   lecture de l'Excel, nettoyage, chargement des données nettoyées

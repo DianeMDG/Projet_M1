@@ -12,6 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW_XLSX = ROOT / "data" / "raw" / "Data projets M1EEF - fige.xlsx"
 CLEAN_DIR = ROOT / "data" / "clean"
+ADJUSTMENTS_CSV = ROOT / "data" / "external" / "ajustements_titres.csv"   # divisions, scissions, etc.
 OUTPUT_DIR = ROOT / "outputs"
 
 # --------------------------------------------------------------------------- dates

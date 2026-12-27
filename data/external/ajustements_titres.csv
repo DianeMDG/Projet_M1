@@ -1,0 +1,110 @@
+ticker,2018,2019,2020,type,evenement,etabli_par
+AAPL UW,4,4,1,division,"4 pour 1, août 2020",pas de cotation des prix
+ADDTB SS,4,4,1,division,"4 pour 1, 2020",saut des données par action entre deux dates
+AI FP,1.21,1.1,1.1,droits ou regroupement,"actions gratuites, 2019 et 2022",pas de cotation des prix
+ALKB DC,20,20,20,division,"20 pour 1, 2022",annonce ou historique publié
+AM FP,10,10,10,division,"10 pour 1, septembre 2021",annonce ou historique publié
+AMZN UW,20,20,20,division,"20 pour 1, juin 2022",pas de cotation des prix
+ANET UN,4,4,4,division,"4 pour 1, novembre 2021",pas de cotation des prix
+APH UN,2,2,2,division,"2 pour 1, mars 2021",pas de cotation des prix
+ATCOA SS,4,4,4,division,"4 pour 1 (plus une action de remboursement), mai 2022",annonce ou historique publié
+AV/ LN,0.76,0.76,0.76,droits ou regroupement,"regroupement 76 pour 100, 2022",pas de cotation des prix
+AZA SS,5,1,1,division,"5 pour 1, 2019",saut des données par action entre deux dates
+BALDB SS,6,6,6,division,"6 pour 1, mai 2022",annonce ou historique publié
+BANB SE,5,5,5,division,"5 pour 1, 2022",annonce ou historique publié
+BBWI UN,1.237,1.237,1.237,scission,"Victoria's Secret, 2021",pas de cotation des prix ; capitalisation / (actions x prix)
+BC8 GY,3,3,3,division,"3 pour 1, août 2021",annonce ou historique publié
+BCVN SE,10,10,1,division,"10 pour 1, 2020",saut des données par action entre deux dates
+BEAN SE,20,20,20,division,"20 pour 1, avril 2021",annonce ou historique publié
+BEIJB SS,3,3,3,division,"3 pour 1, 2021",pas de cotation des prix
+BILL SS,1.2088,1.2088,1.2088,droits ou regroupement,ajustement constant du prix,pas de cotation des prix
+BKT SQ,1.36,1.36,1.36,scission,"Línea Directa, 2021",capitalisation / (actions x prix)
+CLNX SQ,1.3138,1.158,1.0796,droits ou regroupement,augmentations de capital,pas de cotation des prix
+CNC UN,2,1,1,division,"2 pour 1, février 2019",pas de cotation des prix
+CON GY,1.1194,1.1194,1.1194,scission,"Vitesco, 2021",pas de cotation des prix
+CSGP UW,10,10,10,division,"10 pour 1, juin 2021",pas de cotation des prix
+CSX UW,3,3,3,division,"3 pour 1, juin 2021",pas de cotation des prix
+DSY FP,5,5,5,division,"5 pour 1, juillet 2021",annonce ou historique publié
+DD UN,0.703,1,1,scission,"Corteva et regroupement 1 pour 3, juin 2019",capitalisation / (actions x prix)
+DTE UN,1.175,1.175,1.175,scission,"DT Midstream, 2021",pas de cotation des prix ; capitalisation / (actions x prix)
+DXCM UW,4,4,4,division,"4 pour 1, juin 2022",pas de cotation des prix
+ELUXB SS,,,1,non établi,"prix ajusté, facteur non retrouvé avec certitude : P/B et PER ignorés à ces dates",
+ENX FP,1.0954,1.0954,1.0954,droits ou regroupement,"augmentation de capital, 2021",pas de cotation des prix
+EO FP,1.1034,1.1034,1.1034,scission,ajustement constant du prix,pas de cotation des prix
+ERF FP,10,10,1,division,"10 pour 1, novembre 2020",saut des données par action entre deux dates
+EVO SS,5,1,1,division,"5 pour 1, 2019",saut des données par action entre deux dates
+EW UN,3,3,1,division,"3 pour 1, juin 2020",pas de cotation des prix
+EXC UW,1.402,1.402,1.402,scission,"Constellation, 2022",pas de cotation des prix ; capitalisation / (actions x prix)
+FAST UW,2,1,1,division,"2 pour 1, mai 2019",pas de cotation des prix
+FMC UN,1.154,1,1,scission,"Livent, 2019",pas de cotation des prix ; capitalisation / (actions x prix)
+FNOX SS,10,10,10,division,"10 pour 1, janvier 2022",annonce ou historique publié
+FTNT UW,5,5,5,division,"5 pour 1, juin 2022",pas de cotation des prix
+FTV UN,1.196,1.196,1,scission,"Vontier, 2020",pas de cotation des prix ; capitalisation / (actions x prix)
+GE UN,0.13,0.125,0.125,droits ou regroupement,scission Wabtec (2019) et regroupement 1 pour 8 (août 2021),pas de cotation des prix ; capitalisation / (actions x prix)
+GF SE,20,20,20,division,"20 pour 1, avril 2022",annonce ou historique publié
+GOOGL UW,20,20,20,division,"20 pour 1, juillet 2022",pas de cotation des prix
+HELN SE,5,1,1,division,"5 pour 1, 2019",saut des données par action entre deux dates
+HEXAB SS,7,7,7,division,"7 pour 1, mai 2021",annonce ou historique publié
+HSIC UW,1.276,1,1,scission,"Covetrus, 2019",pas de cotation des prix ; capitalisation / (actions x prix)
+HWM UN,1.199,1.199,1,scission,"Arconic, 2020",pas de cotation des prix ; capitalisation / (actions x prix)
+IAG LN,,,1,non établi,"prix ajusté, facteur non retrouvé avec certitude : P/B et PER ignorés à ces dates",
+IBM UN,1.047,1.047,1.047,scission,"Kyndryl, 2021",pas de cotation des prix ; capitalisation / (actions x prix)
+INDT SS,3,3,1,division,"3 pour 1, 2020",saut des données par action entre deux dates
+INVEB SS,4,4,4,division,"4 pour 1, mai 2021",annonce ou historique publié
+IP UN,1.056,1.056,1.056,scission,"Sylvamo, 2021",pas de cotation des prix ; capitalisation / (actions x prix)
+ISRG UW,3,3,3,division,"3 pour 1, octobre 2021",pas de cotation des prix
+JD/ LN,5,5,5,division,"5 pour 1, novembre 2021",annonce ou historique publié
+KESKOB FH,4,4,1,division,"4 pour 1, 2020",saut des données par action entre deux dates
+KINVB SS,2.118,1.684,1.684,scission,distributions de titres aux actionnaires (estimation),pas de cotation des prix ; capitalisation / (actions x prix)
+LHA GY,1.401,1.401,1.401,droits ou regroupement,"augmentation de capital, 2021",pas de cotation des prix
+LIFCOB SS,5,5,5,division,"5 pour 1, 2021",annonce ou historique publié
+MAERSKB DC,1.143,1,1,scission,"Maersk Drilling, 2019",capitalisation / (actions x prix)
+MBG GY,1.1913,1.1913,1.1913,scission,"Daimler Truck, 2021",pas de cotation des prix
+MCHP UW,2,2,2,division,"2 pour 1, octobre 2021",pas de cotation des prix
+MKC UN,2,2,1,division,"2 pour 1, décembre 2020",pas de cotation des prix
+ML FP,4,4,4,division,"4 pour 1, juin 2022",annonce ou historique publié
+MRK UN,1.049,1.049,1.049,scission,"Organon, 2021",pas de cotation des prix ; capitalisation / (actions x prix)
+MRO LN,0.9,0.9,0.9,droits ou regroupement,"regroupement 9 pour 10, 2021",pas de cotation des prix
+NDAQ UW,3,3,3,division,"3 pour 1, août 2022",pas de cotation des prix
+NEE UN,4,4,1,division,"4 pour 1, octobre 2020",pas de cotation des prix
+NEM GY,3,1,1,division,"3 pour 1, 2019",saut des données par action entre deux dates
+NESTE FH,3,1,1,division,"3 pour 1, 2019",saut des données par action entre deux dates
+NIBEB SS,4,4,4,division,"4 pour 1, mai 2021",annonce ou historique publié
+NOVN SE,1.131,1,1,scission,"Alcon, 2019",capitalisation / (actions x prix)
+NVDA UW,4,4,4,division,"4 pour 1, juillet 2021",pas de cotation des prix
+ODFL UW,1.5,1.5,1,division,"3 pour 2, mars 2020",pas de cotation des prix
+PFE UN,1.055,1.055,1,scission,"Upjohn, 2020",pas de cotation des prix ; capitalisation / (actions x prix)
+PNN LN,0.6667,0.6667,0.6667,droits ou regroupement,"regroupement 2 pour 3, 2021",pas de cotation des prix
+PRU LN,1.17,1,1,scission,"M&G, 2019",capitalisation / (actions x prix)
+PUM GY,10,1,1,division,"10 pour 1, 2019",saut des données par action entre deux dates
+RJF UN,1.5,1.5,1.5,division,"3 pour 2, septembre 2021",pas de cotation des prix
+ROL UN,1.5,1.5,1,division,"3 pour 2, décembre 2020",pas de cotation des prix
+RR/ LN,,,1,non établi,"prix ajusté, facteur non retrouvé avec certitude : P/B et PER ignorés à ces dates",
+RTX UN,1.695,1.695,1,scission,"Carrier et Otis, 2020",pas de cotation des prix ; capitalisation / (actions x prix)
+SAGAB SS,2,1,1,division,"2 pour 1, mai 2019",annonce ou historique publié
+SDR LN,5.8824,5.8824,5.8824,droits ou regroupement,"division et actions gratuites, 2022",pas de cotation des prix
+SECTB SS,5,5,5,division,"5 pour 1, 2021",annonce ou historique publié
+SECUB SS,1.2026,1.2026,1.2026,droits ou regroupement,"augmentation de capital, 2022",pas de cotation des prix
+SHW UN,3,3,3,division,"3 pour 1, avril 2021",pas de cotation des prix
+SIE GY,1.1048,1.1048,1,scission,"Siemens Energy, 2020",pas de cotation des prix
+SK FP,1.1,1.1,1.1,droits ou regroupement,actions gratuites,pas de cotation des prix
+STMN SE,10,10,10,division,"10 pour 1, avril 2022",annonce ou historique publié
+SWECB SS,3,3,1,division,"3 pour 1, 2020",saut des données par action entre deux dates
+SWMA SS,10,10,10,division,"10 pour 1, 2021",annonce ou historique publié
+T UN,1.325,1.325,1.325,scission,"WarnerMedia, 2022",pas de cotation des prix ; capitalisation / (actions x prix)
+TATE LN,0.8571,0.8571,0.8571,droits ou regroupement,"regroupement 6 pour 7, 2022",pas de cotation des prix
+TOM NO,2,2,2,division,"2 pour 1, 2022",annonce ou historique publié
+TRYG DC,1.2849,1.2849,1.2849,droits ou regroupement,"augmentation de capital, 2021",pas de cotation des prix
+TSCO LN,0.7895,0.7895,0.7895,droits ou regroupement,"regroupement 15 pour 19, 2021",pas de cotation des prix
+TSLA UW,15,15,3,division,"5 pour 1 en août 2020, puis 3 pour 1 en août 2022",pas de cotation des prix
+TT UN,1.289,1.289,1,scission,"Ingersoll Rand Industrial, 2020",pas de cotation des prix ; capitalisation / (actions x prix)
+TUI LN,,,,non établi,"prix ajusté, facteur non retrouvé avec certitude : P/B et PER ignorés à ces dates",
+VFC UN,1.062,1,1,scission,"Kontoor, 2019",pas de cotation des prix ; capitalisation / (actions x prix)
+VIV FP,3.4396,3.4396,3.4396,scission,"Universal Music, 2021",pas de cotation des prix
+VNA GY,1.0667,1.0667,1.0667,droits ou regroupement,"augmentation de capital, 2021",pas de cotation des prix
+VWS DC,5,5,5,division,"5 pour 1, avril 2021",annonce ou historique publié
+WALLB SS,2,2,2,division,"2 pour 1, mai 2022",annonce ou historique publié
+WDP BB,7,7,1,division,"7 pour 1, janvier 2020",saut des données par action entre deux dates
+WIHL SS,2,2,2,division,"2 pour 1, mai 2022",annonce ou historique publié
+WRB UN,2.25,1.5,1.5,division,"3 pour 2 en avril 2019, puis en mars 2022",pas de cotation des prix
+WTB LN,,,1,non établi,"prix ajusté, facteur non retrouvé avec certitude : P/B et PER ignorés à ces dates",

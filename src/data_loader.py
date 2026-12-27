@@ -152,11 +152,34 @@ def clean_fx(raw: dict, calendar: pd.DatetimeIndex) -> pd.DataFrame:
     return fx.reindex(calendar)
 
 
+def load_adjustments(path: Path | str = config.ADJUSTMENTS_CSV) -> pd.DataFrame:
+    """Facteur prix coté / prix ajusté de l'Excel, par titre et par date qualitative.
+
+    Bloomberg ajuste les prix passés des divisions, regroupements et scissions, mais les
+    bénéfices et fonds propres par action de l'Excel sont ceux publiés à l'époque. Pour
+    Alphabet, divisé par 20 en 2022, le facteur vaut 20 aux trois dates.
+    Vide = facteur non établi : les ratios du titre sont alors ignorés à cette date.
+    Un titre absent du fichier n'a pas d'ajustement significatif (facteur 1).
+    """
+    return pd.read_csv(path).set_index("ticker").rename(columns=lambda c: int(c) if c.isdigit() else c)
+
+
 def clean_fundamentals(raw: dict, prices: pd.DataFrame, fx: pd.DataFrame,
                        members: pd.DataFrame) -> pd.DataFrame:
     """Met les données qualitatives en forme, en un tableau long (date, ticker).
 
     Traitements, tous justifiés dans le notebook 00 :
+      * Correction des P/B et PER. Les ratios de l'Excel divisent le prix du jour de
+        l'extraction (début novembre 2022) par le bénéfice ou les fonds propres par action
+        de chaque date : ils contiennent donc une information future. On remet le prix de
+        la date :
+            ratio corrigé = ratio Excel × prix(date) × facteur d'ajustement / prix(28/10/2022)
+        Le 28/10/2022 est le dernier prix du fichier, à quelques jours de l'extraction.
+      * Capitalisation 2020. Celle de l'Excel est aussi de novembre 2022. On la
+        reconstruit : nombre d'actions 2020 × prix 2020, multiplié par le rapport
+        capitalisation / (actions × prix) de 2019, qui tient compte des autres classes
+        d'actions. Les rendements du dividende et les capitalisations 2018 et 2019 sont
+        bien datés et restent inchangés.
       * B/P = 1 / P/B et E/P = 1 / PER : ces rendements restent continus quand le
         dénominateur tend vers 0, et vont dans le même sens (« grand = bon marché »).
         Bloomberg renvoie #N/A pour un PER à bénéfice négatif : E/P reste NaN, et la
@@ -171,8 +194,12 @@ def clean_fundamentals(raw: dict, prices: pd.DataFrame, fx: pd.DataFrame,
         prix de l'onglet de prix (EUR ou USD) / PX_LAST de l'onglet qualitatif (devise de
         cotation). Pour les titres cotés en pence, la capitalisation est en livres : on
         multiplie par 100.
+      * Un E/P corrigé supérieur à 1 (bénéfice annuel supérieur au prix de l'action) est
+        traité comme une donnée erronée.
     """
     out = []
+    adj = load_adjustments()
+    ratio_price = prices.ffill().iloc[-1]                     # dernier prix du fichier
     eurusd = fx["EURUSD"]
     eurgbp = fx["EURGBP"]
     for year, date in config.FUNDAMENTAL_DATES.items():
@@ -181,8 +208,12 @@ def clean_fundamentals(raw: dict, prices: pd.DataFrame, fx: pd.DataFrame,
         px_sheet = prices.loc[:d].ffill().iloc[-1].reindex(q.index)
 
         # --- valorisation
-        q["BP"] = np.where(q["PX_TO_BOOK_RATIO"] > 0, 1 / q["PX_TO_BOOK_RATIO"], np.nan)
-        q["EP"] = 1 / q["PE_RATIO"]
+        factor = adj[year].reindex(q.index).where(q.index.isin(adj.index), 1.0)
+        to_date = px_sheet * factor / ratio_price.reindex(q.index)
+        q["pb"] = q["PX_TO_BOOK_RATIO"] * to_date
+        q["pe"] = q["PE_RATIO"] * to_date
+        q["BP"] = np.where(q["pb"] > 0, 1 / q["pb"], np.nan)
+        q["EP"] = (1 / q["pe"]).where(lambda x: x <= 1)
 
         # --- dividendes
         dy_missing = q["EQY_DVD_YLD_IND"].isna()
@@ -192,8 +223,7 @@ def clean_fundamentals(raw: dict, prices: pd.DataFrame, fx: pd.DataFrame,
         q["DY"] = q["EQY_DVD_YLD_IND"].fillna(0.0) / 100.0   # en fraction
 
         # --- capitalisation en millions d'EUR
-        mcap = q["CUR_MKT_CAP"].copy()
-        mcap = np.where(mcap > 1e7, mcap / 1e6, mcap)       # 2020 : unités -> millions
+        mcap = q["CUR_MKT_CAP"] if year != 2020 else _rebuild_mcap_2020(raw["quali"], adj)
         fx_quote = px_sheet / q["PX_LAST"]                    # devise de l'onglet de prix par unité de cotation
         sheet_ccy = members["currency"].reindex(q.index)
         to_eur = np.where(sheet_ccy == "USD", 1 / eurusd.loc[d], 1.0)
@@ -208,10 +238,28 @@ def clean_fundamentals(raw: dict, prices: pd.DataFrame, fx: pd.DataFrame,
         out.append(q.reset_index())
 
     f = pd.concat(out, ignore_index=True)
-    keep = ["date", "ticker", "COUNTRY", "BP", "EP", "DY", "dy_case", "DVD_FREQ", "mcap_eur_m",
+    keep = ["date", "ticker", "COUNTRY", "BP", "EP", "DY", "pb", "pe", "dy_case", "DVD_FREQ", "mcap_eur_m",
             "quoted_in_pence", "PX_TO_BOOK_RATIO", "PE_RATIO", "EQY_DVD_YLD_IND", "CUR_MKT_CAP",
             "EQY_SH_OUT", "PX_LAST"]
     return f[keep].rename(columns={"COUNTRY": "country", "DVD_FREQ": "dvd_freq"})
+
+
+def _rebuild_mcap_2020(quali: dict, adj: pd.DataFrame) -> pd.Series:
+    """Capitalisation à fin 2020 (devise locale, millions), voir `clean_fundamentals`."""
+    q19, q20 = quali[2019], quali[2020]
+    q19 = q19[~q19.index.duplicated()].reindex(q20.index)
+    other_lines = q19["CUR_MKT_CAP"] / (q19["EQY_SH_OUT"] * q19["PX_LAST"])
+    # Une scission intervenue en 2020 a fait baisser le prix ajusté de 2019 mais pas le nombre
+    # d'actions : on retire cet effet du rapport de 2019.
+    spin = adj[adj["type"] == "scission"]
+    other_lines /= (spin[2019] / spin[2020]).reindex(q20.index).fillna(1.0)
+    # Sans donnée 2019 : une seule classe d'actions (en livres si le prix est en pence).
+    pence = q20.index.str.endswith(" LN")
+    other_lines = other_lines.fillna(pd.Series(np.where(pence, 0.01, 1.0), index=q20.index))
+    # Unilever a réuni ses sociétés néerlandaise et britannique en novembre 2020 : le nombre
+    # d'actions de 2020 couvre tout le groupe, le rapport de 2019 ne s'applique plus.
+    other_lines.loc["ULVR LN"] = 0.01
+    return q20["EQY_SH_OUT"] * q20["PX_LAST"] * other_lines
 
 
 def build_clean_data(xlsx_path: Path | str = config.RAW_XLSX,
