@@ -1,5 +1,4 @@
 # Projet_M1
-# Projet_M1
 
 ## 📌 Règle de travail (merci Gemini)
 
