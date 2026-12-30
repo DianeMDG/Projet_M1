@@ -19,6 +19,7 @@ Avant de commencer :
 | 27/12 | Aaron | Paramètres retenus (`src/indices.py`), partie 2 des notebooks 01 et 02 (suivi 2019-2021, rapports, bonus 2022), notebook 03 (Value), notebook de rendu provisoire `rendu/projet_indices.ipynb` avec comparaison aux benchmarks, rapports et conclusion | E-mail Outlook ; relecture du notebook de rendu ; préparation de l'oral |
 | 27/12 | Aaron | Calendrier commun : seulement les jours où les deux marchés sont ouverts, 1 an = 246 séances. Calibration, suivi et textes mis à jour | Ne pas revenir à l'union des calendriers (rendements nuls les jours fériés) |
 | 27/12 | Aaron | Correction des P/B, PER et capitalisations 2020 de l'Excel, calculés avec un prix de novembre 2022 (`src/data_loader.py`, `data/external/ajustements_titres.csv`, notebook 00). Tous les notebooks relancés, textes mis à jour ; biais du survivant ramené de 3 à 1,4 point par an. Value : +34,8 % sur 2019-2021 (+34,9 % avant), avec environ un tiers de titres différents | Vérifier les facteurs marqués « non établi » ; ne pas utiliser les P/B et PER bruts de l'Excel |
+| 30/12 | Aaron | Section sur les divisions d'actions (stock splits) dans le notebook de rendu et liste complète dans le notebook 00 : 62 divisions, facteurs dans `data/external/ajustements_titres.csv` | Ajouter au CSV toute division manquante, puis relancer les notebooks 00, 03 et le rendu |
 | | | | |
 
 ---
@@ -28,7 +29,7 @@ Avant de commencer :
 ```
 data/raw/        Excel fourni (non versionné : le récupérer sur le Drive du cours)
 data/clean/      données nettoyées, produites par le notebook 00
-data/external/   divisions, scissions et autres ajustements de prix par titre
+data/external/   divisions d'actions (stock splits), scissions et autres ajustements de prix par titre
 src/             code commun, importé par tous les notebooks
   config.py        dates, devise, taux sans risque, plafond : tous les paramètres globaux
   data_loader.py   lecture de l'Excel, nettoyage, chargement des données nettoyées
