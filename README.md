@@ -20,6 +20,7 @@ Avant de commencer :
 | 27/12 | Aaron | Calendrier commun : seulement les jours où les deux marchés sont ouverts, 1 an = 246 séances. Calibration, suivi et textes mis à jour | Ne pas revenir à l'union des calendriers (rendements nuls les jours fériés) |
 | 27/12 | Aaron | Correction des P/B, PER et capitalisations 2020 de l'Excel, calculés avec un prix de novembre 2022 (`src/data_loader.py`, `data/external/ajustements_titres.csv`, notebook 00). Tous les notebooks relancés, textes mis à jour ; biais du survivant ramené de 3 à 1,4 point par an. Value : +34,8 % sur 2019-2021 (+34,9 % avant), avec environ un tiers de titres différents | Vérifier les facteurs marqués « non établi » ; ne pas utiliser les P/B et PER bruts de l'Excel |
 | 30/12 | Aaron | Section sur les divisions d'actions (stock splits) dans le notebook de rendu et liste complète dans le notebook 00 : 62 divisions, facteurs dans `data/external/ajustements_titres.csv` | Ajouter au CSV toute division manquante, puis relancer les notebooks 00, 03 et le rendu |
+| 30/12 | Aaron | Notebook de rendu complété : suivi avec ou sans rebalancement (5.7), test contre 5 000 paniers au hasard (5.8), brouillon d'e-mail Outlook sans envoi (8). Modules `src/monitoring.py` et `src/mailer.py`, contrôles dans `tests/`. Résultats des indices inchangés | Tester le brouillon sur un ordinateur Windows avec Outlook classique ; relire le texte de l'e-mail |
 | | | | |
 
 ---
@@ -42,6 +43,8 @@ src/             code commun, importé par tous les notebooks
   report.py        analyse complète d'un indice : benchmarks, rapports, tableaux
   calibration.py   grilles de calibration 2011-2018
   metrics.py       indicateurs de risque et de performance
+  monitoring.py    suivi d'une période libre (avec ou sans rebalancement), test contre des paniers au hasard
+  mailer.py        e-mail de rapport : prépare le brouillon, n'envoie jamais
   viz.py           graphiques Plotly
 notebooks/
   00_nettoyage.ipynb   traitements des données, justifiés
@@ -51,10 +54,14 @@ notebooks/
 rendu/
   projet_indices.ipynb notebook de rendu (provisoire) : tout le projet, benchmarks, rapports, conclusion
 outputs/         figures et tableaux produits par les notebooks
+  rapport_email/   brouillon rapport_indices.eml, aperçu et pièces jointes
+tests/           contrôles automatiques : python -m pytest tests -q
 references.md    méthodologies et articles cités, avec liens
 ```
 
 **Pour lancer** : `pip install -r requirements.txt`, placer `Data projets M1EEF - fige.xlsx` dans `data/raw/`, puis exécuter les notebooks dans l'ordre. Le notebook 00 n'est à relancer que si l'Excel ou `data/external/ajustements_titres.csv` change : les données nettoyées sont versionnées.
+
+**E-mail** : le notebook de rendu écrit `outputs/rapport_email/rapport_indices.eml`, à ouvrir dans Outlook classique, et `apercu_email.html`, à ouvrir dans un navigateur. Sous Windows, `OUVRIR_DANS_OUTLOOK = True` (section 8 du rendu) ouvre directement le brouillon. Rien n'est jamais envoyé : on relit, on ajoute les destinataires et on envoie soi-même.
 
 **Graphiques** : les notebooks enregistrent les graphiques en images, le seul format que GitHub affiche. Pour des graphiques interactifs (survol, zoom) dans Jupyter, remplacer `viz.setup_notebook()` par `viz.setup_notebook(interactive=True)` en haut du notebook.
 
@@ -83,6 +90,8 @@ references.md    méthodologies et articles cités, avec liens
 - [x] Notebook de rendu provisoire
 - [x] Correction des P/B, PER et capitalisations 2020 de l'Excel
 - [ ] Retrouver les 5 facteurs « non établi » (IAG, Rolls-Royce, TUI, Whitbread, Electrolux)
-- [ ] Préparation de l'e-mail Outlook (rapport + graphiques, sans envoi)
+- [x] Préparation de l'e-mail Outlook (rapport + graphiques, sans envoi)
+- [ ] Tester l'e-mail dans Outlook classique sous Windows
+- [x] Suivi avec ou sans rebalancement, test contre 5 000 paniers au hasard
 - [ ] Bonus éventuels : variance minimale, plafond sectoriel, régression Fama-French
 - [ ] Relecture et préparation de l'oral

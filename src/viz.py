@@ -272,3 +272,23 @@ def format_report(report: pd.DataFrame) -> pd.DataFrame:
             else:
                 out.loc[idx, col] = f"{v:.2f}"
     return out
+
+
+# =========================================================================== hasard
+def plot_random_test(test: dict, metric: str = "Performance totale") -> go.Figure:
+    """Distribution des paniers tirés au hasard (gris) et position de l'indice (trait)."""
+    s, own = test["sims"][metric], test["index"][metric]
+    beaten = test["summary"].loc[metric, "tirages battus"]
+    fmt = {"Sharpe": ".2f", "Volatilité": ".1%"}.get(metric, ".0%")
+    fig = go.Figure(go.Histogram(x=s, nbinsx=60, marker=dict(color="#bdbdbd"), name="Tirages au hasard",
+                                 hovertemplate="%{x}<br>%{y} tirages<extra></extra>"))
+    fig.add_vline(x=own, line=dict(color=SERIES[0], width=3),
+                  annotation=dict(text=f"{test['name']} : {format(own, fmt)}", font=dict(color=SERIES[0], size=13)))
+    n = f"{test['n_sims']:,}".replace(",", " ")
+    word = {"Performance totale": "performance supérieure à", "Volatilité": "volatilité plus basse que",
+            "Sharpe": "Sharpe supérieur à", "Max drawdown": "perte maximale moins forte que"}[metric]
+    share = f"{beaten:.1%}".replace(".", ",").replace("%", " %")
+    fig = _layout(fig, f"{test['name']} : {word} {share} des {n} paniers au hasard", "Nombre de tirages", height=380)
+    fig.update_xaxes(tickformat=fmt, title_text=metric)
+    fig.update_layout(hovermode="closest", showlegend=False)
+    return fig

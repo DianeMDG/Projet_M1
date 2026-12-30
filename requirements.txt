@@ -5,3 +5,5 @@ openpyxl>=3.1
 plotly>=5.20
 kaleido>=0.2
 jupyter
+pytest
+pywin32; platform_system == "Windows"
